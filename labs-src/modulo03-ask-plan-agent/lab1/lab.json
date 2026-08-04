@@ -1,0 +1,13 @@
+{
+  "titulo": "O mesmo pedido em três níveis de autonomia",
+  "tempoMin": 25,
+  "validacao": ["test", "build", "a11y"],
+  "entregaveis": ["ask-plan-agent.md"],
+  "restaurarNaSolucao": ["src/render.ts"],
+  "esperado": {
+    "startFalha": ["test", "a11y"],
+    "startFalhaContem": "aria-label",
+    "startPassa": ["build"],
+    "solucaoPassa": ["test", "build", "lint", "a11y"]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "servers": {
+    "github": {
+      "type": "stdio",
+      "command": "github-mcp-server",
+      "args": [],
+      "env": {
+        "GITHUB_TOKEN": "${input:github_token}"
+      },
+      "tools": ["search_code", "search_issues", "get_file_contents", "list_issues", "get_issue"],
+      "justificativa": "Ler issues e código do próprio repositório durante triagem e revisão, sem copiar conteúdo para o chat na mão.",
+      "aprovacao": "nunca"
+    },
+    "arquivos": {
+      "type": "stdio",
+      "command": "filesystem-mcp-server",
+      "args": ["--root", "."],
+      "tools": ["read_file", "list_directory"],
+      "justificativa": "Ler arquivo do projeto que não está aberto no editor, durante investigação de bug.",
+      "aprovacao": "nunca"
+    },
+    "catalogo-interno": {
+      "type": "http",
+      "url": "https://mcp-catalogo.parceiro-exemplo.net/v1",
+      "tools": ["search_services", "get_service", "update_service_owner"],
+      "justificativa": "Consultar o catálogo de serviços da empresa para descobrir quem é dono de cada serviço citado em uma issue.",
+      "aprovacao": "nunca"
+    },
+    "notificacoes": {
+      "type": "stdio",
+      "command": "chat-mcp-server",
+      "args": [],
+      "env": {
+        "CHAT_WEBHOOK": "${env:CHAT_WEBHOOK}"
+      },
+      "tools": ["send_message", "list_channels"],
+      "justificativa": "Avisar o canal do time quando a triagem classificar uma issue como crítica.",
+      "aprovacao": "sempre"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "servers": {
+    "github": {
+      "type": "stdio",
+      "command": "github-mcp-server",
+      "args": [],
+      "env": {
+        "GITHUB_TOKEN": "${input:github_token}"
+      },
+      "tools": ["search_code", "search_issues", "get_file_contents", "list_issues", "get_issue"],
+      "justificativa": "Ler issues e código do próprio repositório durante triagem e revisão, sem precisar copiar conteúdo para o chat na mão. Somente leitura: escrita em issue e PR continua sendo feita por pessoa.",
+      "aprovacao": "nunca"
+    },
+    "arquivos": {
+      "type": "stdio",
+      "command": "filesystem-mcp-server",
+      "args": ["--root", "."],
+      "tools": ["read_file", "list_directory"],
+      "justificativa": "Ler arquivos do laboratório sem depender de o arquivo estar aberto no editor. Escrita foi removida porque o agente já altera arquivo pelo editor, com diff revisável.",
+      "aprovacao": "nunca"
+    }
+  }
+}

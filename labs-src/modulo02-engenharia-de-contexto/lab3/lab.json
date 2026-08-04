@@ -1,0 +1,15 @@
+{
+  "titulo": "Quando a issue pede o que o repositório proíbe",
+  "tempoMin": 45,
+  "validacao": ["test", "build", "start"],
+  "entregaveis": ["decisao.md"],
+  "remover": ["tests/recurrence.test.ts"],
+  "restaurarNaSolucao": ["src/recurrence.ts", "tests/recurrence.test.ts"],
+  "esperado": {
+    "startFalha": ["test"],
+    "startFalhaContem": "addMonths ainda não foi implementado",
+    "startPassa": ["build", "a11y"],
+    "solucaoPassa": ["test", "build", "lint", "a11y"],
+    "solucaoSaidaContem": "próxima em"
+  }
+}

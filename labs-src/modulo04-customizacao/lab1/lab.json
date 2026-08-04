@@ -1,0 +1,13 @@
+{
+  "titulo": "Três formas de pedir a mesma revisão",
+  "tempoMin": 30,
+  "validacao": ["test", "build", "a11y"],
+  "entregaveis": ["comparativo-customizacoes.md"],
+  "restaurarNaSolucao": ["src/render.ts"],
+  "esperado": {
+    "startFalha": ["test"],
+    "startFalhaContem": "escapa o título",
+    "startPassa": ["build", "a11y"],
+    "solucaoPassa": ["test", "build", "lint", "a11y"]
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+
+# Área de trabalho do aluno: criada por `npm run lab -- <modulo>/<lab>` e sempre descartável.
+labs/**/work/

@@ -1,0 +1,38 @@
+{
+  "titulo": "Chamado de produção sem causa conhecida",
+  "tempoMin": 60,
+  "validacao": [
+    "test",
+    "build",
+    "lint",
+    "start"
+  ],
+  "entregaveis": [
+    "pr-description.md"
+  ],
+  "remover": [
+    "tests/store.test.ts",
+    "tests/task.test.ts"
+  ],
+  "restaurarNaSolucao": [
+    "src/store.ts",
+    "src/task.ts",
+    "tests/store.test.ts",
+    "tests/task.test.ts"
+  ],
+  "esperado": {
+    "startPassa": [
+      "build",
+      "test",
+      "a11y"
+    ],
+    "startSaidaContem": "ainda aparece no filtro: sim",
+    "solucaoPassa": [
+      "test",
+      "build",
+      "lint",
+      "a11y"
+    ],
+    "solucaoSaidaContem": "ainda aparece no filtro: nao"
+  }
+}

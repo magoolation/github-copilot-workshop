@@ -1,0 +1,12 @@
+{
+  "titulo": "A regra que nenhum teste está cobrindo",
+  "tempoMin": 35,
+  "validacao": ["test", "build"],
+  "entregaveis": ["mcp-decisao.md", ".vscode/mcp.json", "tests/mcp-politica-host.test.ts"],
+  "esperado": {
+    "startFalha": ["test"],
+    "startFalhaContem": "regra 4",
+    "startPassa": ["build", "a11y"],
+    "solucaoPassa": ["test", "build", "lint", "a11y"]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "titulo": "Importação que corrompe dados sem avisar",
+  "tempoMin": 40,
+  "validacao": ["test", "build", "start"],
+  "entregaveis": ["diagnostico-importacao.md"],
+  "remover": ["tests/csv.test.ts"],
+  "restaurarNaSolucao": ["src/csv.ts", "tests/csv.test.ts"],
+  "esperado": {
+    "startPassa": ["build", "test"],
+    "startSaidaContem": "Problemas encontrados: 0",
+    "solucaoPassa": ["test", "build", "lint", "a11y"],
+    "solucaoSaidaContem": "Problemas encontrados: 1"
+  }
+}

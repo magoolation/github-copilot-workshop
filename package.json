@@ -1,0 +1,41 @@
+{
+  "name": "github-copilot-workshop",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lab": "node scripts/lab.mjs",
+    "lab:list": "node scripts/lab.mjs --list",
+    "lab:test": "node scripts/lab-run.mjs test",
+    "lab:build": "node scripts/lab-run.mjs build",
+    "lab:lint": "node scripts/lab-run.mjs lint",
+    "lab:a11y": "node scripts/lab-run.mjs a11y",
+    "lab:start": "node scripts/lab-run.mjs start",
+    "lab:check": "node scripts/lab-run.mjs check",
+    "lab:diff": "node scripts/lab-diff.mjs",
+    "app:test": "vitest run --root app-base",
+    "app:check": "npm run app:build && npm run app:test && npm run lint && npm run app:a11y",
+    "app:build": "tsc --noEmit",
+    "app:a11y": "tsx app-base/scripts/check-a11y.ts",
+    "lint": "eslint app-base scripts eslint.config.js",
+    "build:labs": "node scripts/build-labs.mjs",
+    "verify:labs": "node scripts/verify-labs.mjs",
+    "demo:reset": "node scripts/build-labs.mjs --only-demo",
+    "demo:test": "vitest run --root demos/app",
+    "demo:a11y": "tsx demos/app/scripts/check-a11y.ts",
+    "demo:start": "tsx demos/app/src/index.ts",
+    "limpar:antigo": "node scripts/limpar-material-antigo.mjs",
+    "test": "npm run app:test"
+  },
+  "dependencies": {
+    "@types/node": "^22.13.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "eslint": "^9.17.0",
+    "typescript-eslint": "^8.20.0",
+    "vitest": "^2.1.8"
+  }
+}

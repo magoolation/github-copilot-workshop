@@ -1,0 +1,29 @@
+{
+  "titulo": "Uma issue com requisito ambíguo e uma armadilha",
+  "tempoMin": 45,
+  "validacao": [
+    "test",
+    "build",
+    "lint"
+  ],
+  "entregaveis": [
+    "pr-description.md",
+    "src/lifecycle.ts"
+  ],
+  "esperado": {
+    "startFalha": [
+      "test",
+      "build"
+    ],
+    "startFalhaContem": "lifecycle",
+    "startPassa": [
+      "a11y"
+    ],
+    "solucaoPassa": [
+      "test",
+      "build",
+      "lint",
+      "a11y"
+    ]
+  }
+}

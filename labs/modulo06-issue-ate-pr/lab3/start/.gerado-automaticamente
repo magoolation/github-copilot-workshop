@@ -1,0 +1,11 @@
+# Pasta gerada automaticamente
+
+Não edite nada aqui. O conteúdo é reescrito por `npm run build:labs`.
+
+Origem: `app-base/` + `labs-src/modulo06-issue-ate-pr/lab3/overlay-start`
+
+Para trabalhar no laboratório, crie a sua área com:
+
+```bash
+npm run lab -- <modulo>/<lab>
+```

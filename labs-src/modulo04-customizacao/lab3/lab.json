@@ -1,0 +1,19 @@
+{
+  "titulo": "Uma skill que não é acionada não existe",
+  "tempoMin": 45,
+  "validacao": ["test", "build", "start"],
+  "remover": ["tests/store.test.ts"],
+  "entregaveis": [
+    "triagem.md",
+    ".github/skills/triagem-issue/SKILL.md",
+    ".github/agents/triador.agent.md"
+  ],
+  "esperado": {
+    "startFalha": ["test"],
+    "startFalhaContem": "triagem-issue",
+    "startPassa": ["build", "a11y"],
+    "startSaidaContem": "tag \"inventario\": 1",
+    "solucaoPassa": ["test", "build", "lint", "a11y"],
+    "solucaoSaidaContem": "tag \"inventario\": 1"
+  }
+}

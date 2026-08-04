@@ -1,0 +1,12 @@
+{
+  "titulo": "Da issue ao pull request, com o ciclo inteiro",
+  "tempoMin": 30,
+  "validacao": ["test", "build", "lint"],
+  "entregaveis": ["pr-description.md"],
+  "esperado": {
+    "startFalha": ["test"],
+    "startFalhaContem": "1 aberta, 1 concluída",
+    "startPassa": ["build", "a11y"],
+    "solucaoPassa": ["test", "build", "lint", "a11y"]
+  }
+}

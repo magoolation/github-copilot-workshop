@@ -1,0 +1,13 @@
+{
+  "titulo": "Transformar um pedido vago em um pedido preciso",
+  "tempoMin": 20,
+  "validacao": ["test", "build"],
+  "entregaveis": ["prompt-antes-depois.md"],
+  "restaurarNaSolucao": ["src/task.ts"],
+  "esperado": {
+    "startFalha": ["test"],
+    "startFalhaContem": "coloca a prioridade mais crítica primeiro",
+    "startPassa": ["build"],
+    "solucaoPassa": ["test", "build", "lint", "a11y"]
+  }
+}

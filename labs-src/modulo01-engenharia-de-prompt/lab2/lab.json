@@ -1,0 +1,14 @@
+{
+  "titulo": "Do sintoma reportado ao diagnóstico verificável",
+  "tempoMin": 30,
+  "validacao": ["test", "build", "start"],
+  "entregaveis": ["diagnostico.md"],
+  "remover": ["tests/report.test.ts"],
+  "restaurarNaSolucao": ["src/report.ts", "tests/report.test.ts"],
+  "esperado": {
+    "startPassa": ["build", "test"],
+    "startSaidaContem": "NaN",
+    "solucaoPassa": ["test", "build", "lint", "a11y"],
+    "solucaoSaidaNaoContem": "NaN"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "taskflow-modulo01-engenharia-de-prompt-lab1",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Laboratório: Transformar um pedido vago em um pedido preciso",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "build": "tsc --noEmit",
+    "start": "tsx src/index.ts",
+    "check:a11y": "tsx scripts/check-a11y.ts",
+    "check": "npm run build && npm test && npm run lint && npm run check:a11y"
+  }
+}

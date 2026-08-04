@@ -1,0 +1,21 @@
+{
+  "servers": {
+    "github": {
+      "type": "stdio",
+      "command": "github-mcp-server",
+      "args": [],
+      "env": {
+        "GITHUB_TOKEN": "ghp_EXEMPLO_TROQUE_ISSO_NAO_E_UM_TOKEN_REAL"
+      },
+      "tools": ["*"]
+    },
+    "arquivos": {
+      "type": "stdio",
+      "command": "filesystem-mcp-server",
+      "args": ["--root", "."],
+      "tools": ["read_file", "list_directory", "write_file", "delete_file"],
+      "justificativa": "ler arquivos",
+      "aprovacao": "nunca"
+    }
+  }
+}

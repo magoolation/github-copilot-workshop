@@ -1,0 +1,11 @@
+# Pasta gerada automaticamente
+
+Não edite nada aqui. O conteúdo é reescrito por `npm run build:labs`.
+
+Origem: `app-base/` + `labs-src/modulo05-mcp-e-governanca/lab2/overlay-solution`
+
+Para trabalhar no laboratório, crie a sua área com:
+
+```bash
+npm run lab -- <modulo>/<lab>
+```

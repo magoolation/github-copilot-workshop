@@ -1,0 +1,46 @@
+import { queryTasks } from './query.js';
+import { nextDueDate } from './recurrence.js';
+import { buildReport, formatReport } from './report.js';
+import { TaskStore } from './store.js';
+import { createTask } from './task.js';
+
+/** Data de referência fixa: a saída desta demonstração precisa ser reproduzível. */
+const HOJE = new Date('2026-06-15T12:00:00');
+
+const store = new TaskStore([
+  createTask({ title: 'Revisar PR de acessibilidade', priority: 'high', tags: ['code-review', 'a11y'] }),
+  createTask({ title: 'Corrigir contraste do botão', priority: 'critical', dueDate: '2026-06-01', tags: ['a11y'] }),
+  createTask({ title: 'Atualizar README', priority: 'low', tags: ['docs'] }),
+  createTask({
+    title: 'Enviar relatório semanal',
+    priority: 'medium',
+    dueDate: '2026-12-31',
+    tags: ['gestao'],
+    recurrence: 'weekly'
+  })
+]);
+
+const abertas = queryTasks(store.all(), { status: 'open', sort: 'priority', pageSize: 3 }, HOJE);
+
+console.log(`=== Tarefas abertas (página ${abertas.page} de ${abertas.pageCount}) ===`);
+for (const task of abertas.items) {
+  console.log(`- [${task.priority}] ${task.title}`);
+}
+
+console.log('\n=== Relatório geral ===');
+console.log(formatReport(buildReport(store.all(), HOJE)));
+
+console.log('\n=== Recorrências ===');
+for (const task of store.all()) {
+  if (task.recurrence === 'none' || !task.dueDate) continue;
+  console.log(`${task.title}: vence em ${task.dueDate}, próxima em ${nextDueDate(task.dueDate, task.recurrence)}`);
+}
+
+// O time de patrimônio renomeou a etiqueta que usa. A tarefa foi reetiquetada.
+const inventario = store.add(createTask({ title: 'Revisar inventário', priority: 'low', tags: ['inventario'] }));
+store.update(inventario.id, { tags: ['patrimonio'] });
+
+console.log('\n=== Busca por etiqueta depois de reetiquetar ===');
+console.log(`Etiquetas conhecidas: ${store.tags().join(', ')}`);
+console.log(`Tarefas com a tag "inventario": ${store.byTag('inventario').length}`);
+console.log(`Tarefas com a tag "patrimonio": ${store.byTag('patrimonio').length}`);

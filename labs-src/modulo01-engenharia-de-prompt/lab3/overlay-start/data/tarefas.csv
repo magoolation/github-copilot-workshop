@@ -1,0 +1,6 @@
+title,priority,dueDate,tags,recurrence
+Revisar PR do time de dados,high,2026-06-20,code-review,none
+Corrigir contraste do botão,critical,2026-06-01,"a11y,ui",none
+Publicar changelog,urgentissima,2026-05-20,docs,none
+"Migrar relatório, fase 2",medium,2026-07-01,"gestao,relatorio",monthly
+Enviar resumo da semana,low,,,weekly

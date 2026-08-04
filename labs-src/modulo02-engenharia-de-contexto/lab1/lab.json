@@ -1,0 +1,12 @@
+{
+  "titulo": "A convenção que não está no teste",
+  "tempoMin": 25,
+  "validacao": ["test", "build"],
+  "entregaveis": ["contexto-usado.md"],
+  "esperado": {
+    "startFalha": ["test"],
+    "startFalhaContem": "cli-format",
+    "startPassa": ["a11y"],
+    "solucaoPassa": ["test", "build", "lint", "a11y"]
+  }
+}

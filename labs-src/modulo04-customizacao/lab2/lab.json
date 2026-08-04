@@ -1,0 +1,14 @@
+{
+  "titulo": "Criar os artefatos que geram os testes que faltam",
+  "tempoMin": 40,
+  "validacao": ["test", "build", "start"],
+  "entregaveis": ["geracao-de-testes.md", ".github/prompts/gerar-testes-store.prompt.md"],
+  "remover": ["tests/store.test.ts"],
+  "restaurarNaSolucao": ["src/store.ts", "tests/store.test.ts"],
+  "esperado": {
+    "startPassa": ["build", "test", "a11y"],
+    "startSaidaContem": "tag \"inventario\": 1",
+    "solucaoPassa": ["test", "build", "lint", "a11y"],
+    "solucaoSaidaContem": "tag \"inventario\": 0"
+  }
+}

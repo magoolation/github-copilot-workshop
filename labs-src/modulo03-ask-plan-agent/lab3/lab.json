@@ -1,0 +1,12 @@
+{
+  "titulo": "Refatoração multi-arquivo com o agente sob supervisão",
+  "tempoMin": 50,
+  "validacao": ["test", "build", "lint", "a11y"],
+  "entregaveis": ["plano-refatoracao.md"],
+  "esperado": {
+    "startFalha": ["test"],
+    "startFalhaContem": "escapeHtml",
+    "startPassa": ["build", "a11y"],
+    "solucaoPassa": ["test", "build", "lint", "a11y"]
+  }
+}

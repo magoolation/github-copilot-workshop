@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "github": {
+      "type": "stdio",
+      "command": "github-mcp-server",
+      "args": []
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "titulo": "Fazer o repositório ensinar o Copilot",
+  "tempoMin": 35,
+  "validacao": ["test", "build"],
+  "entregaveis": ["contexto-e-instrucoes.md", ".github/instructions/tests.instructions.md"],
+  "restaurarNaSolucao": ["src/query.ts"],
+  "esperado": {
+    "startFalha": ["test"],
+    "startFalhaContem": "busca por texto ignorando acentos",
+    "startPassa": ["build", "a11y"],
+    "solucaoPassa": ["test", "build", "lint", "a11y"]
+  }
+}

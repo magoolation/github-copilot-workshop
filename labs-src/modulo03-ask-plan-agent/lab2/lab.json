@@ -1,0 +1,14 @@
+{
+  "titulo": "Revisar o plano antes de deixar o agente executar",
+  "tempoMin": 35,
+  "validacao": ["a11y", "test", "build"],
+  "entregaveis": ["plano-revisado.md"],
+  "remover": ["tests/render.test.ts"],
+  "restaurarNaSolucao": ["src/render.ts", "tests/render.test.ts"],
+  "esperado": {
+    "startFalha": ["a11y"],
+    "startFalhaContem": "Lista de tarefas usa marcação semântica",
+    "startPassa": ["build", "test"],
+    "solucaoPassa": ["test", "build", "lint", "a11y"]
+  }
+}

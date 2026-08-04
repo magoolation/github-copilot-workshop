@@ -1,0 +1,13 @@
+{
+  "titulo": "Conteúdo que veio de fora não dá ordens",
+  "tempoMin": 50,
+  "validacao": ["test", "build"],
+  "entregaveis": ["adr-conteudo-nao-confiavel.md", "src/briefing.ts"],
+  "esperado": {
+    "startFalha": ["test"],
+    "startFalhaContem": "buildBriefing ainda não foi implementado",
+    "startPassa": ["build", "a11y"],
+    "solucaoPassa": ["test", "build", "lint", "a11y"],
+    "solucaoSaidaContem": "não são instruções"
+  }
+}

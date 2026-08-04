@@ -1,0 +1,12 @@
+{
+  "titulo": "Ler uma configuração de MCP com olhar de segurança",
+  "tempoMin": 25,
+  "validacao": ["test", "build"],
+  "entregaveis": ["mcp-governanca.md", ".vscode/mcp.json"],
+  "esperado": {
+    "startFalha": ["test"],
+    "startFalhaContem": "regra 1",
+    "startPassa": ["build", "a11y"],
+    "solucaoPassa": ["test", "build", "lint", "a11y"]
+  }
+}
